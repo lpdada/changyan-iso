@@ -85,7 +85,8 @@ struct NoteCleanupServiceTests {
         let service = NoteCleanupService(
             userDefaults: defaults,
             audioDirectory: audioDir,
-            minimumCleanupInterval: 0
+            minimumCleanupInterval: 0,
+            spotlightDeindexingEnabled: false
         )
         await service.performCleanupIfNeeded(modelContext: context)
 
@@ -131,7 +132,8 @@ struct NoteCleanupServiceTests {
         let service = NoteCleanupService(
             userDefaults: defaults,
             audioDirectory: audioDir,
-            minimumCleanupInterval: 0
+            minimumCleanupInterval: 0,
+            spotlightDeindexingEnabled: false
         )
         await service.performCleanupIfNeeded(modelContext: context)
 
@@ -168,7 +170,8 @@ struct NoteCleanupServiceTests {
         let service = NoteCleanupService(
             userDefaults: defaults,
             audioDirectory: audioDir,
-            minimumCleanupInterval: 0
+            minimumCleanupInterval: 0,
+            spotlightDeindexingEnabled: false
         )
         await service.performCleanupIfNeeded(modelContext: context)
 
@@ -205,7 +208,8 @@ struct NoteCleanupServiceTests {
         let service = NoteCleanupService(
             userDefaults: defaults,
             audioDirectory: audioDir,
-            minimumCleanupInterval: 0
+            minimumCleanupInterval: 0,
+            spotlightDeindexingEnabled: false
         )
         await service.performCleanupIfNeeded(modelContext: context)
 
@@ -238,7 +242,8 @@ struct NoteCleanupServiceTests {
         let service = NoteCleanupService(
             userDefaults: defaults,
             audioDirectory: audioDir,
-            minimumCleanupInterval: 0
+            minimumCleanupInterval: 0,
+            spotlightDeindexingEnabled: false
         )
         await service.performCleanupIfNeeded(modelContext: context)
 
@@ -272,7 +277,8 @@ struct NoteCleanupServiceTests {
         let service = NoteCleanupService(
             userDefaults: defaults,
             audioDirectory: audioDir,
-            minimumCleanupInterval: 0
+            minimumCleanupInterval: 0,
+            spotlightDeindexingEnabled: false
         )
         await service.performCleanupIfNeeded(modelContext: context)
 
@@ -319,7 +325,8 @@ struct NoteCleanupServiceTests {
         let service = NoteCleanupService(
             userDefaults: defaults,
             audioDirectory: audioDir,
-            minimumCleanupInterval: 0
+            minimumCleanupInterval: 0,
+            spotlightDeindexingEnabled: false
         )
         await service.performCleanupIfNeeded(modelContext: context)
 
@@ -361,7 +368,8 @@ struct NoteCleanupServiceTests {
         let service = NoteCleanupService(
             userDefaults: defaults,
             audioDirectory: audioDir,
-            minimumCleanupInterval: 24 * 60 * 60
+            minimumCleanupInterval: 24 * 60 * 60,
+            spotlightDeindexingEnabled: false
         )
         await service.performCleanupIfNeeded(modelContext: context)
 
@@ -392,7 +400,8 @@ struct NoteCleanupServiceTests {
         let service = NoteCleanupService(
             userDefaults: defaults,
             audioDirectory: audioDir,
-            minimumCleanupInterval: 24 * 60 * 60
+            minimumCleanupInterval: 24 * 60 * 60,
+            spotlightDeindexingEnabled: false
         )
         await service.performCleanupIfNeeded(modelContext: context)
 
@@ -422,7 +431,8 @@ struct NoteCleanupServiceTests {
         let service = NoteCleanupService(
             userDefaults: defaults,
             audioDirectory: audioDir,
-            minimumCleanupInterval: 0
+            minimumCleanupInterval: 0,
+            spotlightDeindexingEnabled: false
         )
         await service.performCleanupIfNeeded(modelContext: context)
 

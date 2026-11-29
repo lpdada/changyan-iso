@@ -86,7 +86,7 @@ struct CustomOpenAIServiceTests {
 
         let result = await sut.testEndpoint(endpointURL: endpointURL, modelName: "gpt-4", apiKey: "sk-test")
 
-        #expect(result == .failure(message: "Authentication failed. Check your API key."))
+        #expect(result == .failure(message: "认证失败。请检查你的 API Key。"))
     }
 
     @Test func testEndpointMapsNotFoundTo404Message() async {
@@ -186,7 +186,7 @@ struct CustomOpenAIServiceTests {
         // Empty string is the one URL(string:) actually rejects.
         let result = await sut.testEndpoint(endpointURL: "", modelName: "gpt-4", apiKey: nil)
 
-        #expect(result == .failure(message: "Invalid endpoint URL format"))
+        #expect(result == .failure(message: "接口 URL 格式无效"))
         #expect(networkService.sendCallCount == 0)
     }
 }

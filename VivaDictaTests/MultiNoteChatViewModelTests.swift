@@ -133,7 +133,7 @@ struct MultiNoteChatViewModelTests {
 
         fixture.sut.sendMessage()
 
-        #expect(fixture.sut.errorMessage == "No AI provider selected")
+        #expect(fixture.sut.errorMessage == "没有选择 AI 服务商")
         #expect(fixture.sut.isStreaming == false)
     }
 

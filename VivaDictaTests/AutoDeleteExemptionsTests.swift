@@ -164,7 +164,8 @@ struct AutoDeleteExemptionsTests {
         let sut = NoteCleanupService(
             userDefaults: defaults,
             audioDirectory: audioDir,
-            minimumCleanupInterval: 0
+            minimumCleanupInterval: 0,
+            spotlightDeindexingEnabled: false
         )
         await sut.performCleanupIfNeeded(modelContext: context)
 
@@ -192,7 +193,8 @@ struct AutoDeleteExemptionsTests {
         let sut = NoteCleanupService(
             userDefaults: defaults,
             audioDirectory: audioDir,
-            minimumCleanupInterval: 0
+            minimumCleanupInterval: 0,
+            spotlightDeindexingEnabled: false
         )
         await sut.performCleanupIfNeeded(modelContext: context)
 

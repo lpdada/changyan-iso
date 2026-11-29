@@ -25,17 +25,23 @@ final class NoteCleanupService: MaintenanceService {
     private let audioDirectory: URL
     private let fileManager: FileManager
     private let minimumCleanupInterval: TimeInterval
+    /// Set to `false` in tests: `CSSearchableIndex.deleteAppEntities` can
+    /// block for a long time when the index daemon is unresponsive (notably
+    /// in the CI simulator), which would stall the whole cleanup.
+    private let spotlightDeindexingEnabled: Bool
 
     init(
         userDefaults: UserDefaults = UserDefaultsStorage.appPrivate,
         audioDirectory: URL = FileManager.appDirectory(for: .audio),
         fileManager: FileManager = .default,
-        minimumCleanupInterval: TimeInterval = cleanupIntervalSeconds
+        minimumCleanupInterval: TimeInterval = cleanupIntervalSeconds,
+        spotlightDeindexingEnabled: Bool = true
     ) {
         self.userDefaults = userDefaults
         self.audioDirectory = audioDirectory
         self.fileManager = fileManager
         self.minimumCleanupInterval = minimumCleanupInterval
+        self.spotlightDeindexingEnabled = spotlightDeindexingEnabled
     }
 
     /// Performs note cleanup based on user settings
@@ -133,7 +139,7 @@ final class NoteCleanupService: MaintenanceService {
             RecentNotesCache.syncFromDatabase(modelContext: modelContext)
 
             // Remove from Spotlight index
-            if CSSearchableIndex.isIndexingAvailable() && !spotlightIDs.isEmpty {
+            if spotlightDeindexingEnabled, CSSearchableIndex.isIndexingAvailable(), !spotlightIDs.isEmpty {
                 do {
                     let index = CSSearchableIndex.default()
                     try await index.deleteAppEntities(identifiedBy: spotlightIDs, ofType: TranscriptionEntity.self)

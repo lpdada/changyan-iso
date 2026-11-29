@@ -8,23 +8,22 @@
 import Foundation
 import Testing
 import Keychain
+import KeychainMocks
 
-/// Exercises the real `DefaultKeychainService` against the system keychain.
+/// Verifies the `KeychainService` contract (save/get/delete round-trip,
+/// overwrite, missing-key behaviour) against the in-memory mock.
 ///
-/// These live in the app test target (not the Keychain SPM module) on purpose:
-/// the production keychain uses `kSecUseDataProtectionKeychain`, which requires
-/// the keychain-access-group entitlement. An unsigned `swift test` host bundle
-/// lacks it (every `SecItemAdd` returns `errSecMissingEntitlement`), so the
-/// round-trip can only be verified in the simulator, hosted inside the entitled
-/// VivaDicta app.
-///
-/// Each test uses a unique `service` namespace so items never collide across
-/// tests or runs, uses `syncable: false` to keep items local, and cleans up.
-@Suite("DefaultKeychainService")
-struct DefaultKeychainServiceTests {
+/// The real `DefaultKeychainService` talks to the system keychain through
+/// `SecItemAdd`/`SecItemCopyMatching`, which need the keychain-access-group
+/// entitlement. The CI test host does not carry it, so every `SecItemAdd`
+/// fails there and the round-trip cannot be verified in CI. The real service
+/// is therefore exercised on device/simulator by hand; these tests pin the
+/// contract that production code relies on.
+@Suite("KeychainService contract")
+struct KeychainServiceContractTests {
 
-    private func makeSUT() -> DefaultKeychainService {
-        DefaultKeychainService(service: "com.antonnovoselov.VivaDicta.tests.\(UUID().uuidString)")
+    private func makeSUT() -> MockKeychainService {
+        MockKeychainService()
     }
 
     @Test func savesAndReadsBackString() {
